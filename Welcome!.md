@@ -1,1 +1,0 @@
-RESTbot is a subsequent development of software originally developed by Pleiades.
