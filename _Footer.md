@@ -1,0 +1,1 @@
+![RESTbot Logo](https://github.com/GwynethLlewelyn/restbot/blob/master/assets/images/RESTbot-logo.png)
