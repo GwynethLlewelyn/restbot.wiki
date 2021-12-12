@@ -1,3 +1,7 @@
+**Note:** This was a legacy issue that doesn't affect RESTbot anymore; RESTbot now uses LibreMetaverse, which is a fork of the currently unmaintained `libopenmetaverse`, and which is available directly through Microsoft's package repositories. As such, it can be fully integrated into the build sequence in a standard way, and, as such, does not require a separate installation.
+
+Nevertheless, if for some reason you _really_ wish to build RESTbot linked to an obsolete version of `libopenmetaverse`, then the following would apply to you:
+
 # The problem
 
 RESTbot was designed to allow "easy" upgrade of `libopenmetaverse` by having it on a separate directory. The problem is that `libopenmetaverse` goes through several evolutions and it soon its API becomes incompatible with software developed for past versions
