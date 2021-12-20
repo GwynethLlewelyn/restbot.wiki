@@ -28,7 +28,7 @@ This will return a *session identification key*.
 curl http://localhost:9080/exit/<session_id>
 ```
 
-where session_id is the session identification key received on the previous call.
+where `session_id` is the session identification key received on the previous call.
 
 Returns:
 
@@ -40,7 +40,7 @@ Returns:
 
 ## avatar_name
 
-Parameters: key
+Parameters: `key`
 
 ```bash
 curl http://localhost:9080/avatar_key/<session_id>/ -d key=d2cdf457-5027-4887-abd8-573c62a85226
@@ -54,7 +54,7 @@ Returns:
 
 ## avatar_key
 
-Parameters: name
+Parameters: `name`
 
 ```bash
 curl http://localhost:9080/avatar_key/<session_id>/ -d name=Gwyneth%20Llewelyn
@@ -68,7 +68,7 @@ Returns:
 
 ## avatar_online
 
-Parameters: key
+Parameters: `key`
 
 ```bash
 curl http://localhost:9080/avatar_online/<session_id>/ -d key=d2cdf457-5027-4887-abd8-573c62a85226
@@ -82,7 +82,7 @@ Returns:
 
 ## avatar_profile
 
-Parameters: key
+Parameters: `key`
 
 ```bash
 curl http://localhost:9080/avatar_profile/<session_id>/ -d key=d2cdf457-5027-4887-abd8-573c62a85226
@@ -91,7 +91,11 @@ curl http://localhost:9080/avatar_profile/<session_id>/ -d key=d2cdf457-5027-488
 Returns:
 
 ```
-True In RL I work for Beta Technologies: [https://betatechnologies.info](https://betatechnologies.info/)
+True
+
+***
+
+In RL I work for Beta Technologies: [https://betatechnologies.info](https://betatechnologies.info/)
 
 What should I say more? I'm 40 and in a stable relationship, currently living in Portugal, at Europe's westernmost tip. 0488b909-b5d7-dd58-fe96-600a801d6c6f 00000000-0000-0000-0000-000000000000 7/31/2004 I'm accused by immersionists of being an augmentist; and augmentists believe I'm an immersionist. But I'm really just a virtual girl in a virtual world, enjoying this space just like you :)
 
@@ -108,10 +112,10 @@ Distorted image? Well, I'm using a viewer that likes it! Resident 71416a9e-25a2-
 
 ## avatar_groups
 
-Parameters: key
+Parameters: `key`
 
 ```bash
-curl http://localhost:9080/avatar_profile/<session_id>/ -d key=d2cdf457-5027-4887-abd8-573c62a85226
+curl http://localhost:9080/avatar_groups/<session_id>/ -d key=d2cdf457-5027-4887-abd8-573c62a85226
 ```
 
 Returns:
@@ -190,7 +194,7 @@ The commands below are new and manually added.
 
 Used to set the avatar to an active group, using the group UUID. Returns active group and, in parenthesis, the group's role that is shown on the title.
 
-Can be set to NULL key (00000000-0000-0000-0000-000000000000) to unset group.
+Can be set to NULL key (`00000000-0000-0000-0000-000000000000`) to unset group.
 
 ```bash
 curl http://localhost:9080/group_key_activate/<session_id> -d key=150829ee-a295-4ef6-3965-9f5c77ac3b52
@@ -236,9 +240,9 @@ Returns:
 
 ## list_inventory
 
-Returns the whole inventory of this avatar. With an empty key, it starts from the root folder; add a folder key to just list that folder instead
+Returns the whole inventory of this avatar. With an empty key, it starts from the root folder; add a folder key to just list that folder instead.
 
-Parameters: key for the folder where it should start
+Parameters: `key` for the folder where it should start
 
 ```bash
 curl http://localhost:9080/list_inventory/<session_id> -d key=<folder UUID>
@@ -262,7 +266,7 @@ Returns:
 
 Returns information from a single item in the inventory of this avatar.
 
-Parameters: key for the item ID
+Parameters: `key` for the item ID
 
 ```bash
 curl http://localhost:9080/list_item/<session_id> -d key=<item ID>
@@ -295,9 +299,9 @@ Returns:
 
 Transfers a single item from the inventory of this avatar to another avatar.
 
-Parameters: `itemID` for the item ID to give
-
-`avatarKey` for the recipient's avatar UIID
+Parameters:
+- `itemID` for the item ID to give
+- `avatarKey` for the recipient's avatar UIID
 
 ```bash
 curl http://localhost:9080/list_item/<session_id> -d itemID=<item ID> -d avatarKey=<avatar UUID>
@@ -320,11 +324,10 @@ Returns:
 
 Creates a notecard on the 'bot's inventory with name, text, and optionally an attachment (for some reasons the attachment seems to be broken)
 
-Parameters: `name` (name for the notecard; if empty, a default name will be selected)
-
-`notecard` (text for the notecard's content; not tested with UTF-8 and special formatting yet)
-
-`key` (itemID for the attachment)
+Parameters: 
+- `name` (name for the notecard; if empty, a default name will be selected)
+- `notecard` (text for the notecard's content; not tested with UTF-8 and special formatting yet)
+- `key` (`itemID` for the attachment)
 
 ```bash
 curl http://localhost:9080/create_notecard/<session_id> -d name=<string> -d notecard=<string> -d key=<item UUID>
@@ -369,9 +372,9 @@ Returns:
 
 Teleports 'bot to a specific simulator and a position (x,y,z) inside that sim. Position coordinates are floats.
 
-Parameters: `sim` for the simulator name (spaces should work fine if properly quoted)
-
-`x, y, z` Position inside the simulator to teleport to
+Parameters: 
+- `sim` for the simulator name (spaces should work fine if properly quoted)
+- `x, y, z` Position inside the simulator to teleport to
 
 ```bash
 curl http://localhost:9080/goto/<session_id> -d sim=<string> -d x=<float> -d y=<float> -d z=<float>
@@ -391,9 +394,9 @@ Contributed by jonafree
 
 Gets a list of primitives in the neighbourhood of the 'bot, in a certain radius.
 
-Parameters: `type` (it will do a partial search on the prim name; leave empty to retrieve all prims; it's case-sensitive)
-
-`radius` (in meters around the avatar)
+Parameters: 
+- `type` (it will do a partial search on the prim name; leave empty to retrieve all prims; it's case-sensitive)
+- `radius` (in meters around the avatar)
 
 ```bash
 curl http://localhost:9080/nearby_prims/<session_id> -d type=<string> -d radius=<float>
