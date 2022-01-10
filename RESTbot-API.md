@@ -18,9 +18,13 @@ using cURL:
 curl http://localhost:9080/establish_session/<RESTbot password> -d first=<BotFirstName> -d last=<BotLastName> -d pass=<md5'ed bot password>
 ```
 
-RESTbot password: the default is simply `pass`.
+RESTbot password: the default is simply `pass`. You can (and should!) change it on `configuration.xml`.
 
-This will return a *session identification key*.
+The _avatar_ password is another story. Under OpenSimulator, you can get away with your own generated MD5'ed password; the underlying libraries will add the `"$1$"` prefix (that properly identifies MD5 encoding as, well, MD5 encoding) and it works fine. Second Life, however, mumbles and grumbles and ultimately refuses to use your MD5'd password. Why that happens is completely beyond my knowledge and understanding.
+
+However, LibreMetaverse has added a neat feature — if a password is passed in plaintext (i.e. _not_ MD5-encoded), _then_ it will go through all proper steps to ensure that the Second Life Grid gets a properly MD5'd password _that SL accepts_. Weird, but it certainly works! So, if you are unable to login to SL with your MD5'd password, try to use your non-encoded password instead. A safety issue? Sure, _if_ you connect via `http` and not `https` to your RESTbot instance. The truth is that MD5 is easily breakable anyway, so encoding a password with MD5 and passing it unencrypted is not really safe these days (it might have been the case in 2003, but [today it's reasonably easy to crack](https://www.4armed.com/blog/hashcat-crack-md5-hashes/). 
+
+If successful, this call will return a *session identification key*.
 
 # Exiting
 
@@ -148,11 +152,11 @@ Returns:
 
 # Reaper Plugin
 
+This plugin, originally developed by Pleiades and not documented, attempts to clean up stalled sessions every hour. I'm not even sure if it is 'always running' in the background or not.
+
 ## reaper_info
 
-Function unknown. Seems to have no parameters.
-
-Apparently is tied to an internal garbage collector *or* deals with specific applications for Pleiades.
+Function unknown. Seems to have no parameters. My guess is that it shows if the Reaper process is running or not.
 
 # Stats Plugin
 
