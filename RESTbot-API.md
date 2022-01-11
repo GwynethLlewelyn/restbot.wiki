@@ -24,7 +24,31 @@ The _avatar_ password is another story. Under OpenSimulator, you can get away wi
 
 However, LibreMetaverse has added a neat feature — if a password is passed in plaintext (i.e. _not_ MD5-encoded), _then_ it will go through all proper steps to ensure that the Second Life Grid gets a properly MD5'd password _that SL accepts_. Weird, but it certainly works! So, if you are unable to login to SL with your MD5'd password, try to use your non-encoded password instead. A safety issue? Sure, _if_ you connect via `http` and not `https` to your RESTbot instance. The truth is that MD5 is easily breakable anyway, so encoding a password with MD5 and passing it unencrypted is not really safe these days (it might have been the case in 2003, but [today it's reasonably easy to crack](https://www.4armed.com/blog/hashcat-crack-md5-hashes/). 
 
-If successful, this call will return a *session identification key*.
+If successful, this call will return a *session identification key*:
+
+```xml
+<restbot><success><session_id>5defa00c-1590-410b-a9e1-98066abd5ae4</session_id></success></restbot>
+```
+
+If the wrong username or password was sent, you'll get (for Second Life):
+
+```xml
+<restbot>
+    <error fatal="true">Sorry! We couldn't log you in.
+
+Please check to make sure you entered the right
+
+    * Username (like bobsmith12 or steller.sunshine)
+
+    * Password
+
+Also, please make sure your Caps Lock key is off. If you feel this is an error, please contact support@secondlife.com.</error>
+</restbot>
+```
+
+(of course, Linden Lab may change the message at any time)
+
+Other errors preventing the session to be instantiated _might_ be possible (not tested as of 20220111!).
 
 # Exiting
 
@@ -353,7 +377,7 @@ Returns:
 
 ## location
 
-Shows the current simulator name and the actual position of the 'bot.
+Shows the current region name, the IP and port addresses of that region, and the actual position of the 'bot inside it.
 
 Parameters: none
 
@@ -367,7 +391,7 @@ Returns:
 <restbot>
     <location>
         <CurrentSim>Beta Technologies (216.82.45.92:13000)</CurrentSim>
-        <Position>&lt;103.0242, 211.2815, 30.03234&gt;</Position>
+        <Position>103.0242,211.2815,30.03234</Position>
     </location>
 </restbot>
 ```
