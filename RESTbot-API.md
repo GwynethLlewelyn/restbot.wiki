@@ -416,7 +416,7 @@ Returns:
 
 # Prims Plugin
 
-Contributed by jonafree
+Contributed by [@otakup0pe](https://github.com/otakup0pe)
 
 ## nearby_prims
 
