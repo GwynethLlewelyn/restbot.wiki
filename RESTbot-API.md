@@ -212,9 +212,21 @@ Returns:
 0,1085776
 ```
 
-# New Functionality
+# Chat Plugin
 
-The commands below are new and manually added.
+## say
+
+Sends a message to chat. Any channel can be chosen (default is `0`, also known as 'public chat') as well as the chat type: normal, shout or whisper.
+
+```bash
+curl http://localhost:9080/say/<session_id> -d message="I am not yelling" -d channel=0 -d chattype=normal
+```
+
+Returns what was sent in chat (or an error if it failed):
+
+```xml
+<restbot><say><channel>0</channel><message>I am not yelling</message><chattype>normal</chattype></say></restbot>
+```
 
 # Groups Plugin
 
