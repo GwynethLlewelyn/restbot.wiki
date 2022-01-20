@@ -118,14 +118,21 @@ curl http://localhost:9080/avatar_profile/<session_id>/ -d key=d2cdf457-5027-488
 
 Returns:
 
-```
-True
+```xml
+<restbot>
+	<profile>
+		<publish>True</publish>
+		<firstlife>
+			<text>***
 
-***
+In RL I work for Beta Technologies: https://betatechnologies.info
 
-In RL I work for Beta Technologies: [https://betatechnologies.info](https://betatechnologies.info/)
-
-What should I say more? I'm 40 and in a stable relationship, currently living in Portugal, at Europe's westernmost tip. 0488b909-b5d7-dd58-fe96-600a801d6c6f 00000000-0000-0000-0000-000000000000 7/31/2004 I'm accused by immersionists of being an augmentist; and augmentists believe I'm an immersionist. But I'm really just a virtual girl in a virtual world, enjoying this space just like you :)
+What should I say more? I'm 40 and in a stable relationship, currently living in Portugal, at Europe's westernmost tip.</text>
+			<image>0488b909-b5d7-dd58-fe96-600a801d6c6f</image>
+		</firstlife>
+		<partner>00000000-0000-0000-0000-000000000000</partner>
+		<born>7/31/2004</born>
+		<about>I'm accused by immersionists of being an augmentist; and augmentists believe I'm an immersionist. But I'm really just a virtual girl in a virtual world, enjoying this space just like you :)
 
 Second Life mirrors the real life. The good and the bad of it.
 
@@ -135,7 +142,15 @@ Email me at gwyneth.llewelyn@gwynethllewelyn.net
 
 Joaz Janus: A rose by any other name would render so slowly
 
-Distorted image? Well, I'm using a viewer that likes it! Resident 71416a9e-25a2-6e95-f96f-31bfb88ea7bc False True True http://gwynethllewelyn.net/
+Distorted image? Well, I'm using a viewer that likes it!</about>
+		<charter>Resident</charter>
+		<profileimage>71416a9e-25a2-6e95-f96f-31bfb88ea7bc</profileimage>
+		<mature>False</mature>
+		<identified>True</identified>
+		<transacted>True</transacted>
+		<url>https://gwynethllewelyn.net/</url>
+	</profile>
+</restbot> 
 ```
 
 ## avatar_groups
@@ -206,17 +221,48 @@ curl http://localhost:9080/sim_stat/<session_id>
 
 Returns:
 
-```
-0,9964779 459 210 0 0 0 45 44,90754 2 82 2 2 0 20 0 31 29 0 0 0 0 0 106 22,24652 0,009069572 0,2268104
-0,1629531
-0,1085776
+```xml
+<restbot>
+	<stats>
+		<dilation>0,9964779</dilation>
+		<inbps>459</inbps>
+		<outbps>210</outbps>
+		<resentout>0</resentout>
+		<resentin>0</resentin>
+		<queue>0</queue>
+		<fps>45</fps>
+		<physfps>44,90754</physfps>
+		<agentupdates>2</agentupdates>
+		<objects>82</objects>
+		<scriptedobjects>2</scriptedobjects>
+		<agents>2</agents>
+		<childagents>0</childagents>
+		<activescripts>20</activescripts>
+		<lslips>0</lslips>
+		<inpps>31</inpps>
+		<outpps>29</outpps>
+		<pendingdownloads>0</pendingdownloads>
+		<pendinguploads>0</pendinguploads>
+		<virtualsize>0</virtualsize>
+		<residentsize>0</residentsize>
+		<pendinglocaluploads>0</pendinglocaluploads>
+		<unackedbytes>106</unackedbytes>
+		<time>
+			<frame>22.24652</frame>
+			<image>0.009069572</image>
+			<physics>0.2268104</physics>
+			<script>0.1629531</script>
+			<other>0.1085776</other>
+		</time>
+	</stats>
+</restbot>
 ```
 
 # Chat Plugin
 
 ## say
 
-Sends a message to chat. Any channel can be chosen (default is `0`, also known as 'public chat') as well as the chat type: normal, shout or whisper.
+Sends a message to chat. Any channel can be chosen (default is `0`, also known as 'public chat') as well as the chat type: _normal_, _shout_ or _whisper_.
 
 ```bash
 curl http://localhost:9080/say/<session_id> -d message="I am not yelling" -d channel=0 -d chattype=normal
