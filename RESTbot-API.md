@@ -274,6 +274,23 @@ Returns what was sent in chat (or an error if it failed):
 <restbot><say><channel>0</channel><message>I am not yelling</message><chattype>normal</chattype></say></restbot>
 ```
 
+## instant_message
+
+Sends an instant message to either an avatar name (first name, last name) or an avatar key (UUID).
+
+_Note:_ Truncates message to 1023 bytes (the limit set by Linden Lab).
+
+```bash
+curl http://localhost:9080/instant_message/<session_id> -d message="Hello there" -d first="Philip" -d last="Linden"
+curl http://localhost:9080/instant_message/<session_id> -d message="Hey you" -d key="a2e76fcd-9360-4f6d-a924-000000000003"
+```
+
+Returns what was sent in chat (or an error if it failed):
+
+```xml
+<instant_message><key>a2e76fcd-9360-4f6d-a924-000000000003</key><message>Hey you</message></instant_message>
+```
+
 # Groups Plugin
 
 ## group_key_activate
