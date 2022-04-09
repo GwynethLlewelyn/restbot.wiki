@@ -524,7 +524,7 @@ Parameters:
 - `run`: `TRUE` if the avatar should run towards the destination (default is `FALSE`)
 
 ```bash
-curl http://localhost:9080/moveto-avatar/<session_id> -d avatar=<UUID> -d run=<boolean>
+curl http://localhost:9080/moveto-avatar/<session_id> -d avatar=<string> -d run=<boolean>
 ```
 Returns:
 
@@ -545,7 +545,7 @@ Parameters:
 currently selected target.
 
 ```bash
-curl http://localhost:9080/follow/<session_id> -d target=<UUID>
+curl http://localhost:9080/follow/<session_id> -d target=<string>
 ```
 Returns:
 
@@ -558,10 +558,10 @@ Returns:
 Attempts to sit the 'bot on a given prim. 
 
 Parameters:
-- `prim`: Prim UUID for 'bot to sit on; should be in the same region. 
+- `target`: Prim UUID for 'bot to sit on; should be in the same region. 
 
 ```bash
-curl http://localhost:9080/siton/<session_id>
+curl http://localhost:9080/siton/<session_id> -d target=<UUID>
 ```
 
 Returns:
