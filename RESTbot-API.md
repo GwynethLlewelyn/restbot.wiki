@@ -489,6 +489,89 @@ Returns:
 <restbot><teleport>Beta Technologies</teleport></restbot>
 ```
 
+## moveto
+
+Moves 'bot to the position (x,y,z) inside the current sim. Position coordinates are floats.
+The movement uses Second Life's own 'autopilot' algorithm to move avatars to a certain position
+and which is notoriously bad (unless there is a clear line-of-sight to the target) and gets
+the 'bot easily stuck in corners, etc. To avoid infinite loops, the number of autopilot steps is
+deliberately set to a certain threshold (currently, 20 'steps'), after which the 'bot stops in its 
+tracks and does not move further.
+Optionally, the 'bot may be instructed to run (as opposed to walking).
+
+Parameters: 
+- `x, y, z`: Position inside the simulator for the 'bot to move to
+- `run`: `TRUE` if the avatar should run towards the destination (default is `FALSE`)
+
+```bash
+curl http://localhost:9080/moveto/<session_id> -d x=<float> -d y=<float> -d z=<float> -d run=<boolean>
+```
+Returns:
+
+```xml
+<restbot><moveto>12.55, 125.43, 20.0</moveto></restbot>
+```
+
+## moveto-avatar
+
+Moves 'bot to the position of another avatar inside the current sim, and stops when 
+The movement uses Second Life's own 'autopilot' algorithm to move avatars to a certain position;
+see comment on autopilot [for `moveto`](#moveto). 
+Optionally, the 'bot may be instructed to run (as opposed to walking).
+
+Parameters: 
+- `target`: Avatar UUID (inside the same region) for the 'bot to move to
+- `run`: `TRUE` if the avatar should run towards the destination (default is `FALSE`)
+
+```bash
+curl http://localhost:9080/moveto-avatar/<session_id> -d target=<UUID> -d run=<boolean>
+```
+Returns:
+
+```xml
+<restbot><moveto-avatar>12.55, 125.43, 20.0</moveto-avatar></restbot>
+```
+
+
+## follow
+
+Attempts to follow another avatar (can be a 'bot, too), specified by its UUID, keeping a certain distance.
+
+The movement uses Second Life's own 'autopilot' algorithm to move avatars to a certain position;
+see comment on autopilot [for `moveto`](#moveto).  
+
+Optionally, the 'bot may be instructed to run (as opposed to walking).
+
+Parameters: 
+- `avatar`: Avatar key to follow (should _start_ in the current region)
+- `run`: `TRUE` if the avatar should run towards the destination (default is `FALSE`)
+
+```bash
+curl http://localhost:9080/follow/<session_id> -d key=<UUID> -d run=<boolean>
+```
+Returns:
+
+```xml
+<restbot><follow>on</follow></restbot>
+```
+
+## siton
+
+Attempts to sit the 'bot on a given prim. 
+
+Parameters:
+- `prim`: Prim UUID for 'bot to sit on; should be in the same region. 
+
+```bash
+curl http://localhost:9080/siton/<session_id>
+```
+
+Returns:
+
+```xml
+<restbot><siton>sitting on 44f73cfb-e424-4e4d-85b8-c516a5ed24f6 (125.0, 65.78, 20.0)</siton></restbot>
+```
+
 # Prims Plugin
 
 Contributed by [@otakup0pe](https://github.com/otakup0pe)
