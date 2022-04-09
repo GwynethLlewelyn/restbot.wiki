@@ -514,17 +514,17 @@ Returns:
 
 ## moveto-avatar
 
-Moves 'bot to the position of another avatar inside the current sim, and stops when 
+Moves 'bot to the position of another avatar inside the current region, and stops when within a certain distance.
 The movement uses Second Life's own 'autopilot' algorithm to move avatars to a certain position;
 see comment on autopilot [for `moveto`](#moveto). 
 Optionally, the 'bot may be instructed to run (as opposed to walking).
 
 Parameters: 
-- `target`: Avatar UUID (inside the same region) for the 'bot to move to
+- `avatar`: Avatar name (inside the same region) for the 'bot to move to
 - `run`: `TRUE` if the avatar should run towards the destination (default is `FALSE`)
 
 ```bash
-curl http://localhost:9080/moveto-avatar/<session_id> -d target=<UUID> -d run=<boolean>
+curl http://localhost:9080/moveto-avatar/<session_id> -d avatar=<UUID> -d run=<boolean>
 ```
 Returns:
 
@@ -535,19 +535,17 @@ Returns:
 
 ## follow
 
-Attempts to follow another avatar (can be a 'bot, too), specified by its UUID, keeping a certain distance.
+Attempts to follow another avatar (can be a 'bot, too), specified by its name, keeping a certain distance.
 
 The movement uses Second Life's own 'autopilot' algorithm to move avatars to a certain position;
 see comment on autopilot [for `moveto`](#moveto).  
 
-Optionally, the 'bot may be instructed to run (as opposed to walking).
-
 Parameters: 
-- `avatar`: Avatar key to follow (should _start_ in the current region)
-- `run`: `TRUE` if the avatar should run towards the destination (default is `FALSE`)
+- `target`: Avatar name to follow (should _start_ in the current region); if empty or set to `off`, the 'bot stops following the
+currently selected target.
 
 ```bash
-curl http://localhost:9080/follow/<session_id> -d key=<UUID> -d run=<boolean>
+curl http://localhost:9080/follow/<session_id> -d target=<UUID>
 ```
 Returns:
 
@@ -571,6 +569,23 @@ Returns:
 ```xml
 <restbot><siton>sitting on 44f73cfb-e424-4e4d-85b8-c516a5ed24f6 (125.0, 65.78, 20.0)</siton></restbot>
 ```
+
+## stand
+
+Attempts to make the 'bot stand up (from either sitting on a prim or on the ground).
+
+Parameters: none
+
+```bash
+curl http://localhost:9080/stand/<session_id>
+```
+
+Returns:
+
+```xml
+<restbot><stand>standing</stand></restbot>
+```
+
 
 # Prims Plugin
 
