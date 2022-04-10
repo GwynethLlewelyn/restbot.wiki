@@ -189,6 +189,23 @@ Returns:
 </restbot>
 ```
 
+## touch
+
+Attempts to touch a given prim. 
+
+Parameters:
+- `prim`: Prim UUID for 'bot to touch; should be in the same region. 
+
+```bash
+curl http://localhost:9080/touch/<session_id> -d prim=<UUID>
+```
+
+Returns:
+
+```xml
+<restbot><touch>touching 1aeefc47-01b5-4ffc-a593-92f9e6df84b8 (Button)</touch></restbot>
+```
+
 # Reaper Plugin
 
 This plugin, originally developed by Pleiades and not documented, attempts to clean up stalled sessions every hour. I'm not even sure if it is 'always running' in the background or not.
@@ -567,7 +584,7 @@ curl http://localhost:9080/siton/<session_id> -d target=<UUID>
 Returns:
 
 ```xml
-<restbot><siton>sitting on 44f73cfb-e424-4e4d-85b8-c516a5ed24f6 (125.0, 65.78, 20.0)</siton></restbot>
+<restbot><siton>sitting on 44f73cfb-e424-4e4d-85b8-c516a5ed24f6 (Chair)</siton></restbot>
 ```
 
 ## stand
