@@ -576,9 +576,10 @@ Attempts to sit the 'bot on a given prim.
 
 Parameters:
 - `target`: Prim UUID for 'bot to sit on; should be in the same region. 
+- `force`: Optionally _force_ the avatar to sit on a known, existing prim. Boolean, default `FALSE`.
 
 ```bash
-curl http://localhost:9080/siton/<session_id> -d target=<UUID>
+curl http://localhost:9080/siton/<session_id> -d target=<UUID> -d force=<boolean>
 ```
 
 Returns:
@@ -586,6 +587,11 @@ Returns:
 ```xml
 <restbot><siton>sitting on 44f73cfb-e424-4e4d-85b8-c516a5ed24f6 (Chair)</siton></restbot>
 ```
+
+_Note:_ The function will, by default (`force=false`), check the bot avatar interest list first before
+allowing the avatar to sit on the prim. However, if the interest list is empty, or the avatar is **not** looking
+towards the prim where it's going to sit upon, this operation may fail. Using `force=true` will get the avatar
+to sit on the desired prim (so long as it exists, obviously).
 
 ## stand
 
