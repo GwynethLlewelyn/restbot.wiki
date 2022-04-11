@@ -488,6 +488,8 @@ Returns:
 </restbot>
 ```
 
+_Note:_ The `<CurrentSim>` parameter includes not only the name, but also the IP address of the simulator, for reasons unknown. Future versions might separate such information with different XML sub-tags, to ease parsing (important for LSL scripts, which might not have good XML parsing ability). There are a few more elements that can be returned, such as the _global_ position, the simulator version that is currently running on this region, and other`` statistics that are not currently being reported by the [Stats Plugin](#stats-plugin).
+
 ## goto
 
 Teleports 'bot to a specific simulator and a position (x,y,z) inside that sim. Position coordinates are floats.
@@ -503,10 +505,15 @@ curl http://localhost:9080/goto/<session_id> -d sim=<string> -d x=<float> -d y=<
 Returns:
 
 ```xml
-<restbot><teleport>Beta Technologies (12.0, 128.0, 20.0)</teleport></restbot>
+<restbot>
+    <teleport>
+        <CurrentSim>Beta Technologies (216.82.45.92:13000)</CurrentSim>
+        <Position>103.0242,211.2815,30.03234</Position>
+    </teleport>
+</restbot>
 ```
 
-_Note:_ The result might soon change to be consistent with location.
+_Note:_ The result is now consistent with the [Location](#location) plugin. See also the note about the simulator IP address.
 
 ## moveto
 
