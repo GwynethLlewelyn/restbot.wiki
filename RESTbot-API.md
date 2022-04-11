@@ -503,8 +503,10 @@ curl http://localhost:9080/goto/<session_id> -d sim=<string> -d x=<float> -d y=<
 Returns:
 
 ```xml
-<restbot><teleport>Beta Technologies</teleport></restbot>
+<restbot><teleport>Beta Technologies (12.0, 128.0, 20.0)</teleport></restbot>
 ```
+
+_Note:_ The result might soon change to be consistent with location.
 
 ## moveto
 
