@@ -208,7 +208,9 @@ Returns:
 
 # Reaper Plugin
 
-This plugin, originally developed by Pleiades and not documented, attempts to clean up stalled sessions every hour. I'm not even sure if it is 'always running' in the background or not.
+This plugin, originally developed by Pleiades and not documented, attempts to clean up stalled sessions every hour.
+
+Since 8.1.5 it's possible to change some of its settings via the `configuration.xml` config file, even to turn it off completely (bots will stay in-world 'forever', or a least until LL decides to evict them).
 
 ## reaper_info
 
