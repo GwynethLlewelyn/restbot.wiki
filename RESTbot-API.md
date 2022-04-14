@@ -10,7 +10,7 @@ while on the POST data, you put the actual parameters.
 
 Establishing a connection will give you the `<session_id>`
 
-# Establishing a Connection
+## Establishing a Connection
 
 using cURL:
 
@@ -50,7 +50,7 @@ Also, please make sure your Caps Lock key is off. If you feel this is an error, 
 
 Other errors preventing the session to be instantiated _might_ be possible (not tested as of 20220111!).
 
-# Exiting
+## Exiting
 
 ```bash
 curl http://localhost:9080/exit/<session_id>
@@ -63,6 +63,25 @@ Returns:
 ```xml
 <restbot><disposed>true</disposed></restbot>
 ```
+
+## Quitting the server (soft kill)
+
+I discovered an Easter Egg 😁 There is a way to shut down the RESTbot server gracefully, using what has been, so far, an undocumented feature, which, however, has been in the code for over a decade.
+
+The `server_quit` command will first gracefully close all active sessions (if any) and schedule a 'soft' termination of the RESTbot server, once all sessions have logged out successfully.
+
+```bash
+curl http://localhost:9080/server_quit/<RESTbot password>
+```
+
+Returns:
+```xml
+<restbot><status>success - all bot sessions very logged out and a request for queued shutdown</status></restbot>
+```
+
+### Caveat
+
+This functionality will only _queue_ the request for server termination; this means that the server, although it _will_ tell all bots to log out, continues to run — until a new request (whatever it might be; can be a simple ping) comes in. _Then_ it shuts the whole application down (i.e. that means you will always need to wait for the next request).
 
 # Avatar Plugin
 
