@@ -29,20 +29,20 @@ However, LibreMetaverse has added a neat feature — if a password is passed in 
 If successful, this call will return a *session identification key*:
 
 ```xml
-<restbot><success><session_id>5defa00c-1590-410b-a9e1-98066abd5ae4</session_id></success></restbot>
+<restbot><success><session_id>5defa00c-1590-410b-a9e1-98066abd5ae4</session_id><key>53d9df15-7d7e-4422-b65f-f7f286d2c54d</key></success></restbot>
 ```
 
 If the wrong username or password was sent, you'll get (for Second Life):
 
 ```xml
 <restbot>
-    <error fatal="true">Sorry! We couldn't log you in.
+	<error fatal="true">Sorry! We couldn't log you in.
 
 Please check to make sure you entered the right
 
-    * Username (like bobsmith12 or steller.sunshine)
+	* Username (like bobsmith12 or steller.sunshine)
 
-    * Password
+	* Password
 
 Also, please make sure your Caps Lock key is off. If you feel this is an error, please contact support@secondlife.com.</error>
 </restbot>
@@ -50,7 +50,20 @@ Also, please make sure your Caps Lock key is off. If you feel this is an error, 
 
 (of course, Linden Lab may change the message at any time)
 
-Other errors preventing the session to be instantiated _might_ be possible (not tested as of 20220111!).
+If this bot avatar had already been logged in by RESTbot, it detects that the session already exists, and returns:
+
+```xml
+<restbot>
+	<existing_session>true</existing_session>
+	<session_id>aa3c8fad-32fd-4347-8ed8-15026354df71</session_id>
+	<key>11817ab3-dafa-4ad7-98cc-0f454910f332</key>
+</restbot>
+````
+### Notes 
+
+* Starting with v8.2.0, the session identification key (`session_id`) and avatar key (`key`, a UUID) are _also_ returned.
+
+* Other errors preventing the session to be instantiated _might_ be possible (not tested as of 20220111!), they're usually returned within `<error>...</error>` tags.
 
 ## Exiting
 
@@ -60,7 +73,7 @@ curl http://localhost:9080/exit/<session_id>
 
 where `session_id` is the session identification key received on the previous call.
 
-Returns:
+### Returns
 
 ```xml
 <restbot><disposed>true</disposed></restbot>
@@ -76,7 +89,7 @@ The `server_quit` command will first gracefully close all active sessions (if an
 curl http://localhost:9080/server_quit/<RESTbot password>
 ```
 
-Returns:
+### Returns
 ```xml
 <restbot><status>success - all bot sessions very logged out and a request for queued shutdown</status></restbot>
 ```
@@ -95,7 +108,7 @@ Parameters: `key`
 curl http://localhost:9080/avatar_key/<session_id>/ -d key=d2cdf457-5027-4887-abd8-573c62a85226
 ```
 
-Returns:
+### Returns
 
 ```xml
 <restbot><name>Gwyneth Llewelyn</name></restbot>
@@ -109,7 +122,7 @@ Parameters: `name`
 curl http://localhost:9080/avatar_key/<session_id>/ -d name=Gwyneth%20Llewelyn
 ```
 
-Returns:
+### Returns
 
 ```xml
 <restbot><key>d2cdf457-5027-4887-abd8-573c62a85226</key></restbot>
@@ -123,7 +136,7 @@ Parameters: `key`
 curl http://localhost:9080/avatar_online/<session_id>/ -d key=d2cdf457-5027-4887-abd8-573c62a85226
 ```
 
-Returns:
+### Returns
 
 ```xml
 <restbot><online>False</online></restbot>
@@ -137,7 +150,7 @@ Parameters: `key`
 curl http://localhost:9080/avatar_profile/<session_id>/ -d key=d2cdf457-5027-4887-abd8-573c62a85226
 ```
 
-Returns:
+### Returns
 
 ```xml
 <restbot>
@@ -182,31 +195,31 @@ Parameters: `key`
 curl http://localhost:9080/avatar_groups/<session_id>/ -d key=d2cdf457-5027-4887-abd8-573c62a85226
 ```
 
-Returns:
+### Returns
 
 ```xml
 <restbot>
-    <groups>
-        <group>
-            <name>Fashion Consolidated</name>
-            <key>0726f59a-ca0c-9e73-7c1e-075c5242eb5b</key>
-            <title>FashConnoisseur</title>
-            <notices>True</notices>
-            <powers>SendNotices, ReceiveNotices, VoteOnProposal</powers>
-            <insignia>349d1efa-176d-9995-a3f2-ffd4f61cc0e3</insignia>
-        </group>
-        <group>
-            <name>Neufreistadt</name>
-            <key>1436766e-2212-1062-fe69-f43b0095c890</key>
-            <title>Neufreistadter</title>
-            <notices>True</notices>
-            <powers>18446744073709551615</powers>
-            <insignia>31c58113-f7e7-f282-acf8-6265acab8285</insignia>
-        </group>
-        <group>
-        ...
-        </group>
-    </groups>
+	<groups>
+		<group>
+			<name>Fashion Consolidated</name>
+			<key>0726f59a-ca0c-9e73-7c1e-075c5242eb5b</key>
+			<title>FashConnoisseur</title>
+			<notices>True</notices>
+			<powers>SendNotices, ReceiveNotices, VoteOnProposal</powers>
+			<insignia>349d1efa-176d-9995-a3f2-ffd4f61cc0e3</insignia>
+		</group>
+		<group>
+			<name>Neufreistadt</name>
+			<key>1436766e-2212-1062-fe69-f43b0095c890</key>
+			<title>Neufreistadter</title>
+			<notices>True</notices>
+			<powers>18446744073709551615</powers>
+			<insignia>31c58113-f7e7-f282-acf8-6265acab8285</insignia>
+		</group>
+		<group>
+		...
+		</group>
+	</groups>
 </restbot>
 ```
 
@@ -221,7 +234,7 @@ Parameters:
 curl http://localhost:9080/touch/<session_id> -d prim=<UUID>
 ```
 
-Returns:
+### Returns
 
 ```xml
 <restbot><touch>touching 1aeefc47-01b5-4ffc-a593-92f9e6df84b8 (Button)</touch></restbot>
@@ -245,7 +258,7 @@ Function unknown. Seems to have no parameters. My guess is that it shows if the 
 curl http://localhost:9080/dilation/<session_id>
 ```
 
-Returns:
+### Returns
 
 ```xml
 <restbot><dilation>0,9987054</dilation></restbot>
@@ -259,7 +272,7 @@ where the value is the current sim's dilation.
 curl http://localhost:9080/sim_stat/<session_id>
 ```
 
-Returns:
+### Returns
 
 ```xml
 <restbot>
@@ -343,7 +356,7 @@ Can be set to NULL key (`00000000-0000-0000-0000-000000000000`) to unset group.
 curl http://localhost:9080/group_key_activate/<session_id> -d key=150829ee-a295-4ef6-3965-9f5c77ac3b52
 ```
 
-Returns:
+### Returns
 
 ```xml
 <restbot><active>Beta Technologies (Beta Technologies)</active></restbot>
@@ -357,7 +370,7 @@ Used to set the avatar to an active group, using the group name. Returns active 
 curl http://localhost:9080/group_name_activate/<session_id> -d name=Beta%20Technologies
 ```
 
-Returns:
+### Returns
 
 ```xml
 <restbot><active>Beta Technologies (Beta Technologies)</active></restbot>
@@ -373,7 +386,7 @@ Parameters are the UUID key for the group and a text message (urlencoded)
 curl http://localhost:9080/group_im/<session_id> -d key=<group UUID> -d message="This%20is%20a%20test"
 ```
 
-Returns:
+### Returns
 
 ```xml
 <restbot><message>message sent</message></restbot>
@@ -391,17 +404,17 @@ Parameters: `key` for the folder where it should start
 curl http://localhost:9080/list_inventory/<session_id> -d key=<folder UUID>
 ```
 
-Returns:
+### Returns
 
 ```xml
 <restbot>
-    <inventory>
-        <item>
-            <name>...</name>
-            <itemid>...</itemid>
-        </item>
-        ...
-    </inventory>
+	<inventory>
+		<item>
+			<name>...</name>
+			<itemid>...</itemid>
+		</item>
+		...
+	</inventory>
 </restbot>
 ```
 
@@ -415,26 +428,26 @@ Parameters: `key` for the item ID
 curl http://localhost:9080/list_item/<session_id> -d key=<item ID>
 ```
 
-Returns:
+### Returns
 
 ```xml
 <restbot>
-    <item>
-        <AssetUUID>251ff15a-25c5-ebd7-ea13-c45e4e520f23</AssetUUID>
-        <PermissionsOwner>---</PermissionsOwner>
-        <PermissionsGroup>---</PermissionsGroup>
-        <AssetType>Texture</AssetType>
-        <InventoryType>Texture</InventoryType>
-        <CreatorID>d2cdf457-5027-4887-abd8-573c62a85226</CreatorID>
-        <Description>(No Description)</Description>
-        <GroupID>00000000-0000-0000-0000-000000000000</GroupID>
-        <GroupOwned>False</GroupOwned>
-        <SalePrice>10</SalePrice>
-        <SaleType>Not</SaleType>
-        <Flags>0</Flags>
-        <CreationDate>19-06-2009 18:20:35</CreationDate>
-        <LastOwnerID>00000000-0000-0000-0000-000000000000</LastOwnerID>
-    </item>
+	<item>
+		<AssetUUID>251ff15a-25c5-ebd7-ea13-c45e4e520f23</AssetUUID>
+		<PermissionsOwner>---</PermissionsOwner>
+		<PermissionsGroup>---</PermissionsGroup>
+		<AssetType>Texture</AssetType>
+		<InventoryType>Texture</InventoryType>
+		<CreatorID>d2cdf457-5027-4887-abd8-573c62a85226</CreatorID>
+		<Description>(No Description)</Description>
+		<GroupID>00000000-0000-0000-0000-000000000000</GroupID>
+		<GroupOwned>False</GroupOwned>
+		<SalePrice>10</SalePrice>
+		<SaleType>Not</SaleType>
+		<Flags>0</Flags>
+		<CreationDate>19-06-2009 18:20:35</CreationDate>
+		<LastOwnerID>00000000-0000-0000-0000-000000000000</LastOwnerID>
+	</item>
 </restbot>
 ```
 
@@ -450,16 +463,16 @@ Parameters:
 curl http://localhost:9080/list_item/<session_id> -d itemID=<item ID> -d avatarKey=<avatar UUID>
 ```
 
-Returns:
+### Returns
 
 ```xml
 <restbot>
-    <item>
-        <name>BetaTech_OV_RGB</name>
-        <assetType>Texture</assetType>
-        <itemID>6e89002b-6788-ecc5-c314-95f795b08cd8</itemID>
-        <avatarKey>d2cdf457-5027-4887-abd8-573c62a85226</avatarKey>
-    </item>
+	<item>
+		<name>BetaTech_OV_RGB</name>
+		<assetType>Texture</assetType>
+		<itemID>6e89002b-6788-ecc5-c314-95f795b08cd8</itemID>
+		<avatarKey>d2cdf457-5027-4887-abd8-573c62a85226</avatarKey>
+	</item>
 </restbot>
 ```
 
@@ -476,15 +489,15 @@ Parameters:
 curl http://localhost:9080/create_notecard/<session_id> -d name=<string> -d notecard=<string> -d key=<item UUID>
 ```
 
-Returns:
+### Returns
 
 ```xml
 <restbot>
-    <notecard>
-        <ItemID>f2890f40-44ba-d123-0709-ec73ca42f237</ItemID>
-        <AssetID>093dea8c-8231-8515-decc-0f13ee0abada</AssetID>
-        <name>Notecard name</name>
-    </notecard>
+	<notecard>
+		<ItemID>f2890f40-44ba-d123-0709-ec73ca42f237</ItemID>
+		<AssetID>093dea8c-8231-8515-decc-0f13ee0abada</AssetID>
+		<name>Notecard name</name>
+	</notecard>
 </restbot>
 ```
 
@@ -500,14 +513,14 @@ Parameters: none
 curl http://localhost:9080/location/<session_id>
 ```
 
-Returns:
+### Returns
 
 ```xml
 <restbot>
-    <location>
-        <CurrentSim>Beta Technologies (216.82.45.92:13000)</CurrentSim>
-        <Position>103.0242,211.2815,30.03234</Position>
-    </location>
+	<location>
+		<CurrentSim>Beta Technologies (216.82.45.92:13000)</CurrentSim>
+		<Position>103.0242,211.2815,30.03234</Position>
+	</location>
 </restbot>
 ```
 
@@ -525,14 +538,14 @@ Parameters:
 curl http://localhost:9080/goto/<session_id> -d sim=<string> -d x=<float> -d y=<float> -d z=<float>
 ```
 
-Returns:
+### Returns
 
 ```xml
 <restbot>
-    <teleport>
-        <CurrentSim>Beta Technologies (216.82.45.92:13000)</CurrentSim>
-        <Position>103.0242,211.2815,30.03234</Position>
-    </teleport>
+	<teleport>
+		<CurrentSim>Beta Technologies (216.82.45.92:13000)</CurrentSim>
+		<Position>103.0242,211.2815,30.03234</Position>
+	</teleport>
 </restbot>
 ```
 
@@ -555,7 +568,7 @@ Parameters:
 ```bash
 curl http://localhost:9080/moveto/<session_id> -d x=<float> -d y=<float> -d z=<float> -d run=<boolean>
 ```
-Returns:
+### Returns
 
 ```xml
 <restbot><moveto>12.55, 125.43, 20.0</moveto></restbot>
@@ -575,7 +588,7 @@ Parameters:
 ```bash
 curl http://localhost:9080/moveto-avatar/<session_id> -d avatar=<string> -d run=<boolean>
 ```
-Returns:
+### Returns
 
 ```xml
 <restbot><moveto-avatar>12.55, 125.43, 20.0</moveto-avatar></restbot>
@@ -596,7 +609,7 @@ currently selected target.
 ```bash
 curl http://localhost:9080/follow/<session_id> -d target=<string>
 ```
-Returns:
+### Returns
 
 ```xml
 <restbot><follow>on</follow></restbot>
@@ -614,7 +627,7 @@ Parameters:
 curl http://localhost:9080/siton/<session_id> -d target=<UUID> -d force=<boolean>
 ```
 
-Returns:
+### Returns
 
 ```xml
 <restbot><siton>sitting on 44f73cfb-e424-4e4d-85b8-c516a5ed24f6 (Chair)</siton></restbot>
@@ -635,7 +648,7 @@ Parameters: none
 curl http://localhost:9080/stand/<session_id>
 ```
 
-Returns:
+### Returns
 
 ```xml
 <restbot><stand>standing</stand></restbot>
@@ -658,15 +671,15 @@ Parameters:
 curl http://localhost:9080/nearby_prims/<session_id> -d type=<string> -d radius=<float>
 ```
 
-Returns:
+### Returns
 
 ```xml
 <restbot>
-    <nearby_prims>
-        <prim>
-            <name>{0}</name>
-            <pos>{1},{2},{3}</pos>
-        </prim>
-    </nearby_prims>
+	<nearby_prims>
+		<prim>
+			<name>{0}</name>
+			<pos>{1},{2},{3}</pos>
+		</prim>
+	</nearby_prims>
 </restbot>
 ```
