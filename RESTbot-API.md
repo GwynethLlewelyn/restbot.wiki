@@ -317,8 +317,10 @@ curl http://localhost:9080/sim_stat/<session_id>
 
 Sends a message to chat. Any channel can be chosen (default is `0`, also known as 'public chat') as well as the chat type: _normal_, _shout_ or _whisper_.
 
+Since v8.3.0, it also includes the ability to use the 'realism' mode, hidden deep in LibreMetaverse, and which attempts to mimic how a human normally types. Default is off (`realism=false`). `charspersecond` is by default 3, which, according to the LibreMetaverse developers, is about the average typing time of humans. The 'bot avatar will engage the typing animation during this time (and a viewer with bubbles enabled will see the three dots until the 'bot avatar stops typing).
+
 ```bash
-curl http://localhost:9080/say/<session_id> -d message="I am not yelling" -d channel=0 -d chattype=normal
+curl http://localhost:9080/say/<session_id> -d message="I am not yelling" -d channel=0 -d chattype=normal -d realism=true -d charspersecond=3
 ```
 
 Returns what was sent in chat (or an error if it failed):
