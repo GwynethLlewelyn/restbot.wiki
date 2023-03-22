@@ -105,7 +105,7 @@ This functionality will only _queue_ the request for server termination; this me
 Parameters: `key`
 
 ```bash
-curl http://localhost:9080/avatar_key/<session_id>/ -d key=d2cdf457-5027-4887-abd8-573c62a85226
+curl http://localhost:9080/avatar_name/<session_id>/ -d key=d2cdf457-5027-4887-abd8-573c62a85226
 ```
 
 ### Returns
@@ -244,7 +244,7 @@ curl http://localhost:9080/touch/<session_id> -d prim=<UUID>
 
 This plugin, originally developed by Pleiades and not documented, attempts to clean up stalled sessions every hour.
 
-Since 8.1.5 it's possible to change some of its settings via the `configuration.xml` config file, even to turn it off completely (bots will stay in-world 'forever', or a least until LL decides to evict them).
+Since 8.1.5 it's possible to change some of its settings via the `configuration.xml` config file, even to turn it off completely (bots will stay in-world 'forever', or at least until LL decides to evict them).
 
 ## reaper_info
 
@@ -317,7 +317,7 @@ curl http://localhost:9080/sim_stat/<session_id>
 
 Sends a message to chat. Any channel can be chosen (default is `0`, also known as 'public chat') as well as the chat type: _normal_, _shout_ or _whisper_.
 
-Since v8.3.0, it also includes the ability to use the 'realism' mode, hidden deep in LibreMetaverse, and which attempts to mimic how a human normally types. Default is off (`realism=false`). `charspersecond` is by default 3, which, according to the LibreMetaverse developers, is about the average typing time of humans. The 'bot avatar will engage the typing animation during this time (and a viewer with bubbles enabled will see the three dots until the 'bot avatar stops typing).
+Since v8.3.0, this call also includes the ability to use the 'realism' mode, hidden deep in LibreMetaverse, and which attempts to mimic how a human normally types. Default is off (`realism=false`). `charspersecond` is by default 3, which, according to the LibreMetaverse developers, is about the average typing time of humans. The 'bot avatar will engage the typing animation during this time (and a viewer with bubbles enabled will see the three dots until the 'bot avatar stops typing).
 
 ```bash
 curl http://localhost:9080/say/<session_id> -d message="I am not yelling" -d channel=0 -d chattype=normal -d realism=true -d charspersecond=3
