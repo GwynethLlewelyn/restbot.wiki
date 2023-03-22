@@ -15,7 +15,7 @@ Establishing a connection will give you the `<session_id>`
 using cURL:
 
 ```bash
-curl http://localhost:9080/establish_session/<RESTbot password> -d first=<BotFirstName> -d last=<BotLastName> -d pass=<md5'ed bot password> -d start=<starting location>
+curl http://localhost:9080/establish_session/<RESTbot password> -d first=<BotFirstName> -d last=<BotLastName> -d pass=<md5ʼed bot password> -d start=<starting location>
 ```
 
 RESTbot password: the default is simply `pass`. You can (and should!) change it on `configuration.xml`.
