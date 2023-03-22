@@ -36,13 +36,15 @@ If the wrong username or password was sent, you'll get (for Second Life):
 
 ```xml
 <restbot>
-	<error fatal="true">Sorry! We couldn't log you in.
+    <error fatal="true">Sorry! We couldn't log you in.
 
 Please check to make sure you entered the right
 
-	* Username (like bobsmith12 or steller.sunshine)
+    * Username (like bobsmith12 or steller.sunshine)
 
-	* Password
+    * Password
+
+    * Second Factor Token (if enabled)
 
 Also, please make sure your Caps Lock key is off. If you feel this is an error, please contact support@secondlife.com.</error>
 </restbot>
