@@ -526,7 +526,7 @@ curl http://localhost:9080/location/<session_id>
 </restbot>
 ```
 
-_Note:_ The `<CurrentSim>` parameter includes not only the name, but also the IP address of the simulator, for reasons unknown. Future versions might separate such information with different XML sub-tags, to ease parsing (important for LSL scripts, which might not have good XML parsing ability). There are a few more elements that can be returned, such as the _global_ position, the simulator version that is currently running on this region, and other`` statistics that are not currently being reported by the [Stats Plugin](#stats-plugin).
+_Note:_ The `<CurrentSim>` parameter includes not only the name, but also the IP address of the simulator, for reasons unknown. Future versions might separate such information with different XML sub-tags, to ease parsing (important for LSL scripts, which might not have good XML parsing ability). There are a few more elements that can be returned, such as the _global_ position, the simulator version that is currently running on this region, and other statistics that are not currently being reported by the [Stats Plugin](#stats-plugin).
 
 ## goto
 
